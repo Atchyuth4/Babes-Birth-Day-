@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Angry Bird ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(180deg, #ff758c, #ff4d6d);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* OVERLAY */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    cursor: pointer;
+}
+
+.overlay h1 {
+    font-size: 3rem;
+    animation: glow 2s infinite;
+}
+
+@keyframes glow {
+    0%,100% { text-shadow: 0 0 20px pink; }
+    50% { text-shadow: 0 0 40px white; }
+}
+
+/* MAIN */
+.container {
+    width: 1100px;
+    max-width: 95%;
+    margin: auto;
+    padding: 40px 20px;
+    text-align: center;
+    display: none;
+}
+
+.typing {
+    font-size: 1.5rem;
+    max-width: 900px;
+    margin: auto;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+/* IMAGE SLIDESHOW */
+.slideshow {
+    margin: 50px auto;
+    border-radius: 25px;
+    border: 6px solid white;
+    overflow: hidden;
+    max-width: 900px;
+}
+
+.slideshow img {
+    width: 100%;
+    max-height: 600px;
+    object-fit: contain;
+    display: none;
+    background: black;
+}
+
+.slideshow img.active {
+    display: block;
+}
+
+/* HEARTS */
+.heart {
+    position: fixed;
+    color: pink;
+    font-size: 22px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* SURPRISE BUTTON */
+#surpriseBtn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    font-size: 26px;
+    background: pink;
+    border: none;
+    border-radius: 50%;
+    padding: 15px 18px;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 0 20px white;
+}
+
+/* SURPRISE BOX */
+#surpriseBox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 20;
+}
+
+#surpriseBox h2 {
+    font-size: 2.5rem;
+    color: pink;
+}
+
+#surpriseBox p {
+    font-size: 1.5rem;
+    margin-top: 15px;
+    max-width: 600px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- START SCREEN -->
+<div class="overlay" onclick="startLove()">
+    <h1>💌 Click to Open Your Surprise 💌</h1>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container" id="content">
+    <h1>🎉 Happy Birthday Angry Bird 🎉</h1>
+    <h2>You are my forever ❤️</h2>
+
+    <div class="typing" id="typing"></div>
+
+    <div class="slideshow">
+        <img src="img1.jpg" class="active">
+        <img src="img2.jpg">
+        <img src="img3.jpg">
+        <img src="img4.jpg">
+        <img src="img5.jpg">
+        <img src="img6.jpg">
+        <img src="img7.jpg">
+        <img src="img8.jpg">
+        <img src="img9.jpg">
+        <img src="img10.jpg">
+    </div>
+
+    <h2>Forever Yours,<br>Bae ❤️</h2>
+</div>
+
+<!-- SURPRISE -->
+<button id="surpriseBtn" onclick="showSurprise()">💖</button>
+
+<div id="surpriseBox" onclick="this.style.display='none'">
+    <div>
+        <h2>My Secret for You ❤️</h2>
+        <p>
+            Angry Bird, no matter where life takes us,
+            I will always choose you.
+            Today, tomorrow, and forever.
+        </p>
+        <p>— Bae</p>
+        <p style="font-size:1rem;">(Click anywhere to close)</p>
+    </div>
+</div>
+
+<script>
+const text = `Angry Bird,
+You are my miracle, my happiness, and my heart.
+Every day with you feels like a blessing.
+On your birthday, I promise to love you more than yesterday,
+but less than tomorrow.
+
+Happy Birthday My Love ❤️`;
+
+let i = 0;
+let slideIndex = 0;
+const slides = document.querySelectorAll(".slideshow img");
+
+function startLove() {
+    document.querySelector(".overlay").style.display = "none";
+    document.getElementById("content").style.display = "block";
+
+    // ▶️ PLAY MUSIC
+    document.getElementById("bgMusic").play();
+
+    typeText();
+    setInterval(createHeart, 350);
+    setInterval(nextSlide, 3000);
+
+    setTimeout(() => {
+        document.getElementById("surpriseBtn").style.display = "block";
+    }, 10000);
+}
+
+function typeText() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeText, 45);
+    }
+}
+
+function nextSlide() {
+    slides.forEach(img => img.classList.remove("active"));
+    slideIndex = (slideIndex + 1) % slides.length;
+    slides[slideIndex].classList.add("active");
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+function showSurprise() {
+    document.getElementById("surpriseBox").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
